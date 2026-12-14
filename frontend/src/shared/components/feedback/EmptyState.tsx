@@ -13,23 +13,26 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
       <div
         ref={ref}
         className={cn(
-          "flex min-h-[400px] flex-col items-center justify-center rounded-md border border-dashed border-[hsl(var(--border))] p-8 text-center animate-in fade-in-50",
+          "flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-[hsl(var(--border))] bg-[hsl(var(--card)/0.6)] p-10 text-center animate-in fade-in",
           className
         )}
         {...props}
       >
         {icon && (
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[hsl(var(--muted))]">
-            {icon}
+          <div className="relative mx-auto">
+            <div className="absolute inset-0 scale-150 rounded-full bg-[hsl(var(--primary)/0.08)] blur-xl" aria-hidden="true" />
+            <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[hsl(var(--accent))] text-[hsl(var(--primary))] ring-1 ring-[hsl(var(--primary)/0.15)] [&_svg]:h-6 [&_svg]:w-6">
+              {icon}
+            </div>
           </div>
         )}
-        <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+        <h3 className="mt-5 text-base font-semibold tracking-tight">{title}</h3>
         {description && (
-          <p className="mb-4 mt-2 text-sm text-[hsl(var(--muted-foreground))]">
+          <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
             {description}
           </p>
         )}
-        {children && <div className="mt-4">{children}</div>}
+        {children && <div className="mt-6">{children}</div>}
       </div>
     );
   }

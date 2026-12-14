@@ -9,13 +9,13 @@ const SkeletonCard = React.forwardRef<HTMLDivElement, SkeletonCardProps>(
     return (
       <Card ref={ref} className={cn("overflow-hidden", className)} aria-hidden="true" {...props}>
         <CardHeader className="gap-2">
-          <div className="h-5 w-1/3 animate-pulse rounded bg-[hsl(var(--muted))]" />
-          <div className="h-4 w-1/2 animate-pulse rounded bg-[hsl(var(--muted))]" />
+          <div className="h-5 w-1/3 skeleton rounded-md" />
+          <div className="h-4 w-1/2 skeleton rounded-md" />
         </CardHeader>
         <CardContent className="space-y-2">
-          <div className="h-4 w-full animate-pulse rounded bg-[hsl(var(--muted))]" />
-          <div className="h-4 w-[90%] animate-pulse rounded bg-[hsl(var(--muted))]" />
-          <div className="h-4 w-[80%] animate-pulse rounded bg-[hsl(var(--muted))]" />
+          <div className="h-4 w-full skeleton rounded-md" />
+          <div className="h-4 w-[90%] skeleton rounded-md" />
+          <div className="h-4 w-[80%] skeleton rounded-md" />
         </CardContent>
       </Card>
     );

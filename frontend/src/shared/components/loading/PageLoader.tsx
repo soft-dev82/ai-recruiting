@@ -11,14 +11,16 @@ const PageLoader = React.forwardRef<HTMLDivElement, PageLoaderProps>(
     return (
       <div
         ref={ref}
-        className={cn("flex min-h-[50vh] flex-col items-center justify-center space-y-4", className)}
+        className={cn("flex min-h-[50vh] flex-col items-center justify-center gap-3 animate-in fade-in", className)}
         role="status"
         aria-live="polite"
         aria-busy="true"
         {...props}
       >
-        <LoadingSpinner className="h-8 w-8" />
-        <p className="text-sm text-[hsl(var(--muted-foreground))]">{text}</p>
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[hsl(var(--accent))]">
+          <LoadingSpinner className="h-6 w-6" />
+        </div>
+        <p className="text-sm font-medium text-[hsl(var(--muted-foreground))]">{text}</p>
       </div>
     );
   }
