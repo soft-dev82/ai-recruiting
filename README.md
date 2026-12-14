@@ -45,6 +45,57 @@
 
 ---
 
+# Screenshots
+
+> Screens shown with fictional sample data.
+
+### Dashboard
+
+Hiring KPIs, recommendation distribution and the latest jobs at a glance.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+<table>
+  <tr>
+    <td width="50%">
+      <b>Sign in</b><br/>
+      <img src="docs/screenshots/login.png" alt="Sign in screen" />
+    </td>
+    <td width="50%">
+      <b>Analytics</b> - recruitment funnel, recommendations and skill demand<br/>
+      <img src="docs/screenshots/analytics.png" alt="Analytics page" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <b>Jobs</b> - manage openings and run AI job analysis<br/>
+      <img src="docs/screenshots/jobs.png" alt="Jobs page" />
+    </td>
+    <td width="50%">
+      <b>Resumes</b> - single and bulk upload with parsing status<br/>
+      <img src="docs/screenshots/resumes.png" alt="Resumes page" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <b>Candidate directory</b> - search by name, skill and experience<br/>
+      <img src="docs/screenshots/candidates.png" alt="Candidate directory" />
+    </td>
+    <td width="50%">
+      <b>Candidate profile</b> - extracted skills and explainable score breakdown<br/>
+      <img src="docs/screenshots/candidate-profile.png" alt="Candidate profile" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <b>AI Insights</b> - candidate summary, skill gap analysis and interview questions<br/>
+      <img src="docs/screenshots/ai-insights.png" alt="AI Insights page" />
+    </td>
+  </tr>
+</table>
+
+---
+
 # Technology Stack
 
 ## Backend
