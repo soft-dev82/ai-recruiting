@@ -5,6 +5,7 @@ import { useAuth } from "../hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/Card";
 import { Button } from "@/shared/components/ui/Button";
 import { Input } from "@/shared/components/ui/Input";
+import { PasswordInput } from "@/shared/components/ui/PasswordInput";
 import { Label } from "@/shared/components/ui/Label";
 import { LoadingSpinner } from "@/shared/components/loading/LoadingSpinner";
 import { FormError } from "@/shared/components/feedback/FormError";
@@ -41,13 +42,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
   };
 
   return (
-    <Card className="w-full">
-      <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl font-bold tracking-tight">Login</CardTitle>
-        <CardDescription>Enter your email and password to access your account</CardDescription>
+    <Card className="w-full rounded-2xl border-[hsl(var(--border)/0.8)] shadow-lg">
+      <CardHeader className="space-y-1 p-7 pb-5 sm:p-8 sm:pb-6">
+        <CardTitle className="text-2xl font-bold tracking-tight">Welcome back</CardTitle>
+        <CardDescription>Sign in to your ARAS workspace to continue.</CardDescription>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <CardContent className="px-7 pb-7 sm:px-8 sm:pb-8">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
           <FormError message={authError} />
 
           <div className="space-y-2">
@@ -71,9 +72,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
 
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               autoComplete="current-password"
               {...register("password")}
               disabled={isSubmitting}
@@ -87,14 +87,14 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
             )}
           </div>
 
-          <Button type="submit" className="w-full" disabled={isSubmitting}>
+          <Button type="submit" size="lg" className="mt-2 w-full" disabled={isSubmitting}>
             {isSubmitting ? (
               <>
-                <LoadingSpinner className="mr-2" />
-                Logging in...
+                <LoadingSpinner className="h-4 w-4 text-current" />
+                Signing in...
               </>
             ) : (
-              "Login"
+              "Sign in"
             )}
           </Button>
         </form>
