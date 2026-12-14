@@ -1,46 +1,208 @@
 @import "tailwindcss";
 
+/*
+ * ARAS design tokens.
+ * Components read these as hsl(var(--token)); the @theme block below also
+ * exposes them as Tailwind colors (bg-primary, text-muted-foreground, ...).
+ */
 @layer base {
   :root {
-    /* Neutrals: cool slate, slightly off-white canvas so white cards lift */
-    --background: 220 33% 98%;
-    --foreground: 222 47% 11%;
+    /* Neutrals: cool slate canvas so white surfaces lift */
+    --background: 225 40% 98%;
+    --foreground: 224 39% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 224 39% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 224 39% 11%;
 
-    /* Brand: indigo */
+    /* Brand: indigo, with a violet partner for gradients */
     --primary: 243 75% 59%;
     --primary-foreground: 0 0% 100%;
+    --brand-2: 262 83% 62%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 225 25% 95%;
+    --secondary-foreground: 224 39% 11%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 43%;
+    --muted: 225 25% 95%;
+    --muted-foreground: 220 9% 42%;
 
-    /* Accent: soft indigo tint for hovers and active nav */
-    --accent: 226 100% 97%;
+    --accent: 228 100% 97%;
     --accent-foreground: 243 75% 45%;
 
+    --success: 160 84% 32%;
+    --warning: 35 92% 45%;
     --destructive: 350 89% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 90%;
-    --input: 220 13% 87%;
+    --border: 225 20% 90%;
+    --input: 225 18% 86%;
     --ring: 243 75% 59%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Elevation: layered, low-contrast shadows */
+    --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+    --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+    --shadow-md: 0 2px 4px -1px rgb(15 23 42 / 0.05), 0 6px 16px -4px rgb(15 23 42 / 0.08);
+    --shadow-lg: 0 8px 16px -6px rgb(15 23 42 / 0.08), 0 20px 40px -12px rgb(15 23 42 / 0.16);
   }
 
   * {
     @apply border-[hsl(var(--border))];
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] antialiased min-h-screen font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  :focus-visible {
+    outline-color: hsl(var(--ring));
+  }
+
+  /* Slim, unobtrusive scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-brand-2: hsl(var(--brand-2));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+/* ---------- Enter animations (animate-in + fade-in / slide-in-*) ---------- */
+@keyframes aras-enter {
+  from {
+    opacity: var(--aras-enter-opacity, 1);
+    transform: translate3d(var(--aras-enter-x, 0), var(--aras-enter-y, 0), 0)
+      scale(var(--aras-enter-scale, 1));
+  }
+}
+
+@keyframes aras-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@utility animate-in {
+  animation: aras-enter 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility fade-in {
+  --aras-enter-opacity: 0;
+}
+@utility fade-in-50 {
+  --aras-enter-opacity: 0.5;
+}
+@utility zoom-in-95 {
+  --aras-enter-scale: 0.95;
+}
+@utility slide-in-from-top-2 {
+  --aras-enter-y: -0.5rem;
+}
+@utility slide-in-from-bottom-2 {
+  --aras-enter-y: 0.5rem;
+}
+@utility slide-in-from-bottom-4 {
+  --aras-enter-y: 1rem;
+}
+@utility slide-in-from-left {
+  --aras-enter-x: -100%;
+}
+
+/* ---------- Reusable surfaces ---------- */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--brand-2)) 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--brand-2)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility glass {
+  background-color: hsl(var(--card) / 0.72);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: hsl(var(--muted));
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.6), transparent);
+    animation: aras-shimmer 1.6s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
