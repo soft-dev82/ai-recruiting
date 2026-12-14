@@ -49,7 +49,7 @@ const RECOMMENDATION_COLORS: Record<string, string> = {
   Rejected: "#e11d48",
 };
 
-const FUNNEL_COLORS = ["#2563eb", "#0284c7", "#0d9488", "#059669"];
+const FUNNEL_COLORS = ["#4f46e5", "#6366f1", "#0d9488", "#059669"];
 
 function errorMessage(error: unknown): string {
   if (error instanceof ApiError) return error.message;
@@ -339,7 +339,7 @@ export function AnalyticsPage() {
                     <Bar
                       dataKey="count"
                       name="Candidates"
-                      fill="#2563eb"
+                      fill="#4f46e5"
                       radius={[4, 4, 0, 0]}
                     />
                   </BarChart>
