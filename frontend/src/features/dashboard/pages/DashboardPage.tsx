@@ -24,6 +24,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { CHART_ANIMATION } from "@/shared/utils/motion";
 
 import { useAuth } from "@/features/auth";
 import {
@@ -230,7 +231,7 @@ export function DashboardPage() {
                         <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                         <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                         <Tooltip />
-                        <Bar dataKey="count" name="Candidates" radius={[4, 4, 0, 0]}>
+                        <Bar isAnimationActive={CHART_ANIMATION} dataKey="count" name="Candidates" radius={[4, 4, 0, 0]}>
                           {recommendationData.map((entry) => (
                             <Cell key={entry.name} fill={entry.color} />
                           ))}

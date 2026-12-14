@@ -22,6 +22,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { CHART_ANIMATION } from "@/shared/utils/motion";
 
 import {
   getAnalyticsDashboard,
@@ -228,7 +229,7 @@ export function AnalyticsPage() {
                     <XAxis dataKey="stage" tick={{ fontSize: 12 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                     <Tooltip />
-                    <Bar dataKey="count" name="Count" radius={[4, 4, 0, 0]}>
+                    <Bar isAnimationActive={CHART_ANIMATION} dataKey="count" name="Count" radius={[4, 4, 0, 0]}>
                       {funnelData.map((entry) => (
                         <Cell key={entry.stage} fill={entry.color} />
                       ))}
@@ -278,7 +279,7 @@ export function AnalyticsPage() {
                     <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                     <Tooltip />
-                    <Bar dataKey="count" name="Candidates" radius={[4, 4, 0, 0]}>
+                    <Bar isAnimationActive={CHART_ANIMATION} dataKey="count" name="Candidates" radius={[4, 4, 0, 0]}>
                       {recommendationData.map((entry) => (
                         <Cell key={entry.name} fill={entry.color} />
                       ))}
@@ -336,7 +337,7 @@ export function AnalyticsPage() {
                     />
                     <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                     <Tooltip />
-                    <Bar
+                    <Bar isAnimationActive={CHART_ANIMATION}
                       dataKey="count"
                       name="Candidates"
                       fill="#4f46e5"
@@ -393,7 +394,7 @@ export function AnalyticsPage() {
                     />
                     <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                     <Tooltip />
-                    <Bar
+                    <Bar isAnimationActive={CHART_ANIMATION}
                       dataKey="count"
                       name="Jobs"
                       fill="#059669"

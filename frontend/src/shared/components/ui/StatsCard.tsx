@@ -50,7 +50,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
       <CardContent className="relative p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 space-y-1.5">
-            <p className="truncate text-[13px] font-medium text-[hsl(var(--muted-foreground))]">
+            <p className="text-[13px] font-medium leading-snug text-[hsl(var(--muted-foreground))]">
               {title}
             </p>
             <p className="text-[28px] font-bold leading-none tracking-tight text-[hsl(var(--foreground))] tabular-nums">
@@ -58,7 +58,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
             </p>
           </div>
           {renderedIcon && (
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-md shadow-[hsl(var(--primary)/0.25)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-md shadow-[hsl(var(--primary)/0.25)]">
               {renderedIcon}
             </div>
           )}
