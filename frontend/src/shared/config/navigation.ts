@@ -18,27 +18,34 @@ export interface NavItem {
   icon: LucideIcon;
   to: string;
   roles?: UserRole[];
+  section: NavSection;
 }
 
+export type NavSection = "Workspace" | "Intelligence" | "System";
+
+export const NAV_SECTIONS: NavSection[] = ["Workspace", "Intelligence", "System"];
+
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
-  { label: "Jobs", icon: Briefcase, to: "/jobs" },
+  { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard", section: "Workspace" },
+  { label: "Jobs", icon: Briefcase, to: "/jobs", section: "Workspace" },
   {
     label: "Resumes",
     icon: FileText,
     to: "/resumes",
+    section: "Workspace",
     roles: ["admin", "recruiter"],
   },
-  { label: "Candidates", icon: Users, to: "/candidates" },
-  { label: "Rankings", icon: Trophy, to: "/rankings" },
-  { label: "AI Insights", icon: Sparkles, to: "/ai-insights" },
-  { label: "Analytics", icon: BarChart3, to: "/analytics" },
-  { label: "Reports", icon: FileSpreadsheet, to: "/reports" },
-  { label: "Settings", icon: Settings, to: "/settings" },
+  { label: "Candidates", icon: Users, to: "/candidates", section: "Workspace" },
+  { label: "Rankings", icon: Trophy, to: "/rankings", section: "Intelligence" },
+  { label: "AI Insights", icon: Sparkles, to: "/ai-insights", section: "Intelligence" },
+  { label: "Analytics", icon: BarChart3, to: "/analytics", section: "Intelligence" },
+  { label: "Reports", icon: FileSpreadsheet, to: "/reports", section: "Intelligence" },
+  { label: "Settings", icon: Settings, to: "/settings", section: "System" },
   {
     label: "Audit Logs",
     icon: ShieldCheck,
     to: "/admin/audit-logs",
+    section: "System",
     roles: ["admin"],
   },
 ];

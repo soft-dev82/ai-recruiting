@@ -60,8 +60,13 @@ export const DashboardLayout: React.FC = () => {
           menuButtonRef={menuButtonRef}
         />
         
-        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
-          <Outlet />
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div
+            key={location.pathname}
+            className="mx-auto w-full max-w-7xl animate-in fade-in slide-in-from-bottom-2"
+          >
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
