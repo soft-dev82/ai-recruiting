@@ -322,27 +322,6 @@ Milestones M0–M4 (V1) are complete across the backend API, AI engine, async Ce
 
 ---
 
-## License
-
-This project is currently under active development.
-
-Copyright © 2026 Nikhil Chaugule. All rights reserved.
-
-No license has been granted at this stage.
-Licensing terms will be finalized before the first public release.
-
----
-
-# Author
-
-**Nikhil Chaugule**
-
-Bachelor of Engineering (Artificial Intelligence & Data Science)
-
-Savitribai Phule Pune University
-
----
-
 ## Acknowledgements
 
 This project is being developed as a production-oriented AI Recruitment Automation System with a strong emphasis on software engineering best practices, explainable AI, and scalable architecture.
