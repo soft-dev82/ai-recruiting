@@ -282,10 +282,10 @@ export function AIInsightsPage() {
     <section className="mx-auto w-full max-w-7xl space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Decision intelligence
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">AI Insights</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">AI Insights</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Review AI candidate summaries, skill gap breakdowns, and tailored interview questions.
           </p>
@@ -352,7 +352,7 @@ export function AIInsightsPage() {
       )}
       {triggerError && (
         <p
-          className="border-l-4 border-rose-600 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+          className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
           role="alert"
         >
           {triggerError}
@@ -360,7 +360,7 @@ export function AIInsightsPage() {
       )}
       {aiJobStatus === "FAILED" && (
         <p
-          className="border-l-4 border-rose-600 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+          className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
           role="alert"
         >
           {aiStatusQuery.data?.error_message || "AI insight generation failed."}
@@ -383,7 +383,7 @@ export function AIInsightsPage() {
           className="min-h-64 border-0"
           title="Select a job and a candidate"
           description="Choose both a job opening and a candidate above to inspect or generate AI insights."
-          icon={<BrainCircuit className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+          icon={<BrainCircuit className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
         />
       ) : (
         <div className="space-y-6">
@@ -392,7 +392,7 @@ export function AIInsightsPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <CardTitle className="flex items-center gap-2 text-xl">
-                    <Sparkles size={19} className="text-emerald-700" aria-hidden="true" />
+                    <Sparkles size={19} className="text-[hsl(var(--primary))]" aria-hidden="true" />
                     AI Candidate Summary
                   </CardTitle>
                   <CardDescription className="mt-1">
@@ -429,7 +429,7 @@ export function AIInsightsPage() {
                 <div className="space-y-4">
                   {aiSummaryQuery.data.is_fallback && (
                     <div
-                      className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+                      className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
                       role="status"
                     >
                       <AlertTriangle size={15} className="shrink-0" aria-hidden="true" />
@@ -445,7 +445,7 @@ export function AIInsightsPage() {
 
                   <div className="grid gap-6 border-t border-[hsl(var(--border))] pt-4 md:grid-cols-2">
                     <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary))]">
                         Strengths
                       </h3>
                       {aiSummaryQuery.data.strengths.length > 0 ? (
@@ -485,7 +485,7 @@ export function AIInsightsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-xl">
-                <Target size={19} className="text-emerald-700" aria-hidden="true" />
+                <Target size={19} className="text-[hsl(var(--primary))]" aria-hidden="true" />
                 Skill Gap Analysis
               </CardTitle>
               <CardDescription>
@@ -529,7 +529,7 @@ export function AIInsightsPage() {
 
                   <div className="grid gap-6 md:grid-cols-2">
                     <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary))]">
                         Matching Skills ({skillGapQuery.data.matching_skills.length})
                       </h3>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -578,7 +578,7 @@ export function AIInsightsPage() {
                   <CardTitle className="flex items-center gap-2 text-xl">
                     <MessageSquareText
                       size={19}
-                      className="text-emerald-700"
+                      className="text-[hsl(var(--primary))]"
                       aria-hidden="true"
                     />
                     Interview Questions
@@ -631,7 +631,7 @@ export function AIInsightsPage() {
                         {questions.map((item, index) => (
                           <li
                             key={`${category}-${index}-${item.expected_skill}`}
-                            className="rounded-md border border-[hsl(var(--border))] p-4"
+                            className="rounded-lg border border-[hsl(var(--border))] p-4"
                           >
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <p className="text-sm font-medium leading-6">{item.question}</p>

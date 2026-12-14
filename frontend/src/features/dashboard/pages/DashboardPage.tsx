@@ -131,10 +131,10 @@ export function DashboardPage() {
     <div className="mx-auto w-full max-w-7xl space-y-8 animate-in fade-in-50">
       <header className="flex flex-col gap-5 border-b border-[hsl(var(--border))] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             {workspaceLabel}
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Welcome, {greetingName}</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Welcome, {greetingName}</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Your latest hiring activity and recruitment metrics, in one place.
           </p>
@@ -143,13 +143,13 @@ export function DashboardPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               to="/jobs"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-[hsl(var(--primary))] px-4 text-sm font-medium text-[hsl(var(--primary-foreground))] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[hsl(var(--primary))] px-4 text-sm font-medium text-[hsl(var(--primary-foreground))] shadow-sm shadow-[hsl(var(--primary)/0.25)] transition-all hover:bg-[hsl(var(--primary)/0.9)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Plus size={16} aria-hidden="true" /> Create job
             </Link>
             <Link
               to="/resumes"
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-[hsl(var(--input))] px-4 text-sm font-medium hover:bg-[hsl(var(--secondary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[hsl(var(--input))] px-4 text-sm font-medium hover:bg-[hsl(var(--secondary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <FileText size={16} aria-hidden="true" /> Upload resume
             </Link>
@@ -164,7 +164,7 @@ export function DashboardPage() {
           </h2>
           <Link
             to="/analytics"
-            className="inline-flex items-center gap-1 text-sm font-medium text-emerald-800 hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-[hsl(var(--primary))] hover:underline"
           >
             Full analytics <ArrowRight size={15} aria-hidden="true" />
           </Link>
@@ -211,7 +211,7 @@ export function DashboardPage() {
             <Card>
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-2">
-                  <BarChart3 size={18} className="text-emerald-700" aria-hidden="true" />
+                  <BarChart3 size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
                   <CardTitle className="text-base">Recommendation distribution</CardTitle>
                 </div>
                 <CardDescription>
@@ -252,14 +252,14 @@ export function DashboardPage() {
       <section aria-labelledby="latest-jobs-title" className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BriefcaseBusiness size={18} className="text-emerald-700" aria-hidden="true" />
+            <BriefcaseBusiness size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
             <h2 id="latest-jobs-title" className="text-lg font-semibold">
               Latest jobs
             </h2>
           </div>
           <Link
             to="/jobs"
-            className="inline-flex items-center gap-1 text-sm font-medium text-emerald-800 hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-[hsl(var(--primary))] hover:underline"
           >
             All jobs <ArrowRight size={15} aria-hidden="true" />
           </Link>
@@ -276,10 +276,10 @@ export function DashboardPage() {
             className="min-h-48 border-0"
             title="No jobs yet"
             description="Create an opening to start your hiring workflow."
-            icon={<BriefcaseBusiness className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+            icon={<BriefcaseBusiness className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
           >
             {canManageHiring && (
-              <Link to="/jobs" className="text-sm font-semibold text-emerald-800 hover:underline">
+              <Link to="/jobs" className="text-sm font-semibold text-[hsl(var(--primary))] hover:underline">
                 Create a job
               </Link>
             )}
@@ -302,7 +302,7 @@ export function DashboardPage() {
               </thead>
               <tbody className="divide-y divide-[hsl(var(--border))]">
                 {jobsQuery.data.slice(0, 5).map((job) => (
-                  <tr key={job.id} className="hover:bg-[hsl(var(--muted))]/50">
+                  <tr key={job.id} className="transition-colors hover:bg-[hsl(var(--muted))]/50">
                     <td className="px-4 py-3.5 font-medium">{job.title}</td>
                     <td className="px-4 py-3.5">
                       <span className="inline-flex rounded-full bg-[hsl(var(--muted))] px-2.5 py-1 text-xs capitalize">
@@ -324,14 +324,14 @@ export function DashboardPage() {
         <section aria-labelledby="recent-candidates-title" className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users size={18} className="text-emerald-700" aria-hidden="true" />
+              <Users size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <h2 id="recent-candidates-title" className="text-lg font-semibold">
                 Recent candidates
               </h2>
             </div>
             <Link
               to="/candidates"
-              className="inline-flex items-center gap-1 text-sm font-medium text-emerald-800 hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[hsl(var(--primary))] hover:underline"
             >
               Rankings <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -348,12 +348,12 @@ export function DashboardPage() {
               className="min-h-48 border-0"
               title="No candidates yet"
               description="Candidate profiles will appear when added or parsed from a resume."
-              icon={<Users className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+              icon={<Users className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
             >
               {canManageHiring && (
                 <Link
                   to="/resumes"
-                  className="text-sm font-semibold text-emerald-800 hover:underline"
+                  className="text-sm font-semibold text-[hsl(var(--primary))] hover:underline"
                 >
                   Add a candidate
                 </Link>
@@ -381,7 +381,7 @@ export function DashboardPage() {
         <section aria-labelledby="resume-activity-title" className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <FileText size={18} className="text-emerald-700" aria-hidden="true" />
+              <FileText size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <h2 id="resume-activity-title" className="text-lg font-semibold">
                 Resume processing
               </h2>
@@ -389,7 +389,7 @@ export function DashboardPage() {
             {canManageHiring && (
               <Link
                 to="/resumes"
-                className="inline-flex items-center gap-1 text-sm font-medium text-emerald-800 hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-medium text-[hsl(var(--primary))] hover:underline"
               >
                 All resumes <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -407,12 +407,12 @@ export function DashboardPage() {
               className="min-h-48 border-0"
               title="No resumes uploaded"
               description="Resume uploads and parsing progress will appear here."
-              icon={<FileText className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+              icon={<FileText className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
             >
               {canManageHiring && (
                 <Link
                   to="/resumes"
-                  className="text-sm font-semibold text-emerald-800 hover:underline"
+                  className="text-sm font-semibold text-[hsl(var(--primary))] hover:underline"
                 >
                   Upload a resume
                 </Link>
@@ -445,12 +445,12 @@ export function DashboardPage() {
 
       <section className="flex flex-col gap-4 border-t border-[hsl(var(--border))] pt-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))]">
-          <Sparkles size={16} className="text-emerald-700" aria-hidden="true" />
+          <Sparkles size={16} className="text-[hsl(var(--primary))]" aria-hidden="true" />
           <span>Ready to review candidate fit?</span>
         </div>
         <Link
           to="/candidates"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--primary))] hover:underline"
         >
           Open rankings <ArrowRight size={15} aria-hidden="true" />
         </Link>

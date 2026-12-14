@@ -439,10 +439,10 @@ export function ResumesPage() {
     <section className="mx-auto w-full max-w-7xl space-y-7">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Candidate files
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Resumes</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Resumes</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Upload single or bulk resumes and track parsing status.
           </p>
@@ -470,7 +470,7 @@ export function ResumesPage() {
             role="tab"
             aria-selected={activeTab === "single"}
             onClick={() => setActiveTab("single")}
-            className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               activeTab === "single"
                 ? "bg-[hsl(var(--background))] text-[hsl(var(--foreground))] shadow-sm"
                 : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
@@ -484,7 +484,7 @@ export function ResumesPage() {
             role="tab"
             aria-selected={activeTab === "bulk"}
             onClick={() => setActiveTab("bulk")}
-            className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               activeTab === "bulk"
                 ? "bg-[hsl(var(--background))] text-[hsl(var(--foreground))] shadow-sm"
                 : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
@@ -531,7 +531,7 @@ export function ResumesPage() {
                     setIsCandidateFormOpen(true);
                     setCandidateError("");
                   }}
-                  className="inline-flex h-10 items-center gap-1 rounded-md border border-[hsl(var(--input))] px-3 text-sm font-medium text-emerald-800 hover:bg-[hsl(var(--secondary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-[hsl(var(--input))] px-3 text-sm font-medium text-[hsl(var(--primary))] hover:bg-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Plus size={14} aria-hidden="true" /> Add candidate
                 </button>
@@ -552,11 +552,11 @@ export function ResumesPage() {
               data-testid="single-dropzone"
               className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
                 isSingleDragging
-                  ? "border-emerald-600 bg-emerald-50/60"
+                  ? "border-[hsl(var(--primary))] bg-[hsl(var(--accent))] ring-2 ring-[hsl(var(--primary)/0.15)]"
                   : "border-[hsl(var(--border))] bg-[hsl(var(--background))]"
               }`}
             >
-              <Upload className="h-6 w-6 text-emerald-700" aria-hidden="true" />
+              <Upload className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />
               <div className="space-y-1">
                 <p className="text-sm font-medium">
                   Drag and drop a resume here, or choose a file
@@ -578,7 +578,7 @@ export function ResumesPage() {
                 />
               </label>
               {file && (
-                <div className="flex items-center gap-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] px-3 py-1.5 text-xs">
+                <div className="flex items-center gap-2 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] px-3 py-1.5 text-xs">
                   <span className="font-medium">{file.name}</span>
                   <span className="text-[hsl(var(--muted-foreground))]">
                     ({formatFileSize(file.size)})
@@ -592,7 +592,7 @@ export function ResumesPage() {
                         singleFileInputRef.current.value = "";
                       }
                     }}
-                    className="rounded p-0.5 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
+                    className="rounded-lg p-0.5 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
                   >
                     <X size={14} aria-hidden="true" />
                   </button>
@@ -666,11 +666,11 @@ export function ResumesPage() {
               data-testid="bulk-dropzone"
               className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
                 isBulkDragging
-                  ? "border-emerald-600 bg-emerald-50/60"
+                  ? "border-[hsl(var(--primary))] bg-[hsl(var(--accent))] ring-2 ring-[hsl(var(--primary)/0.15)]"
                   : "border-[hsl(var(--border))] bg-[hsl(var(--background))]"
               }`}
             >
-              <Files className="h-6 w-6 text-emerald-700" aria-hidden="true" />
+              <Files className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />
               <div className="space-y-1">
                 <p className="text-sm font-medium">
                   Drag and drop up to {MAX_BULK_FILES} resumes, or select multiple files
@@ -723,7 +723,7 @@ export function ResumesPage() {
                           type="button"
                           aria-label={`Remove ${selectedFile.name}`}
                           onClick={() => removeBulkFile(index)}
-                          className="rounded p-0.5 text-[hsl(var(--muted-foreground))] hover:text-rose-700"
+                          className="rounded-lg p-0.5 text-[hsl(var(--muted-foreground))] hover:text-rose-700"
                         >
                           <X size={13} aria-hidden="true" />
                         </button>
@@ -867,7 +867,7 @@ export function ResumesPage() {
             className="min-h-64 border-0"
             title="No resumes uploaded"
             description="Uploaded files and their parsing status will appear here."
-            icon={<FileText className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+            icon={<FileText className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
           />
         ) : (
           <div className="overflow-x-auto border-y border-[hsl(var(--border))]">
@@ -899,7 +899,7 @@ export function ResumesPage() {
                   const status = statusDetails(resume.parsing_status);
                   const StatusIcon = status.Icon;
                   return (
-                    <tr key={resume.id} className="hover:bg-[hsl(var(--muted))]/50">
+                    <tr key={resume.id} className="transition-colors hover:bg-[hsl(var(--muted))]/50">
                       <td className="max-w-[300px] px-4 py-4 font-medium">
                         <span className="block truncate" title={resume.file_name}>
                           {resume.file_name}
@@ -936,7 +936,7 @@ export function ResumesPage() {
                           aria-label={`Delete ${resume.file_name}`}
                           disabled={deleteMutation.isPending}
                           onClick={() => setDeletingResume(resume)}
-                          className="rounded p-2 text-[hsl(var(--muted-foreground))] hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="rounded-lg p-2 text-[hsl(var(--muted-foreground))] hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Trash2 size={16} aria-hidden="true" />
                         </button>
@@ -962,7 +962,7 @@ export function ResumesPage() {
         <form onSubmit={(event) => void handleCreateCandidate(event)} className="space-y-4">
           {candidateError && (
             <p
-              className="border-l-4 border-rose-600 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+              className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
               role="alert"
             >
               {candidateError}

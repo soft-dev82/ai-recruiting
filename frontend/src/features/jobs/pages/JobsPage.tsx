@@ -240,10 +240,10 @@ export function JobsPage() {
     <section className="mx-auto w-full max-w-7xl space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Hiring workspace
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Jobs</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Jobs</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Manage openings and review their current status.
           </p>
@@ -252,7 +252,7 @@ export function JobsPage() {
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             <Link
               to="/jobs/create"
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 text-sm font-medium hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--accent-foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 text-sm font-medium hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--accent-foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <FilePlus2 size={16} aria-hidden="true" />
               New job page
@@ -321,7 +321,7 @@ export function JobsPage() {
               ? "Adjust the search or status filter."
               : "Create a job to begin managing an opening."
           }
-          icon={<BriefcaseBusiness className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+          icon={<BriefcaseBusiness className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
         >
           {!search && statusFilter === "all" && canManageJobs && (
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -331,7 +331,7 @@ export function JobsPage() {
               </Button>
               <Link
                 to="/jobs/create"
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-[hsl(var(--input))] px-4 text-sm font-medium hover:bg-[hsl(var(--accent))]"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[hsl(var(--input))] px-4 text-sm font-medium hover:bg-[hsl(var(--accent))]"
               >
                 New job page
               </Link>
@@ -353,7 +353,7 @@ export function JobsPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-              <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-xs uppercase text-[hsl(var(--muted-foreground))]">
+              <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.6)] text-[11px] uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">
                     Position
@@ -376,7 +376,7 @@ export function JobsPage() {
               </thead>
               <tbody className="divide-y divide-[hsl(var(--border))]">
                 {visibleJobs.map((job) => (
-                  <tr key={job.id} className="hover:bg-[hsl(var(--muted))]/50">
+                  <tr key={job.id} className="transition-colors hover:bg-[hsl(var(--muted))]/50">
                     <td className="max-w-[440px] px-4 py-4 align-top">
                       <p className="font-semibold text-[hsl(var(--foreground))]">
                         {job.title}
@@ -406,7 +406,7 @@ export function JobsPage() {
                             title={`Analyze ${job.title}`}
                             aria-label={`Analyze ${job.title}`}
                             onClick={() => void handleAnalyze(job)}
-                            className="rounded p-2 text-[hsl(var(--muted-foreground))] hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="rounded-lg p-2 text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--accent-foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <WandSparkles size={16} aria-hidden="true" />
                           </button>
@@ -415,7 +415,7 @@ export function JobsPage() {
                             title={`Edit ${job.title}`}
                             aria-label={`Edit ${job.title}`}
                             onClick={() => openEditForm(job)}
-                            className="rounded p-2 text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="rounded-lg p-2 text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <Pencil size={16} aria-hidden="true" />
                           </button>
@@ -425,7 +425,7 @@ export function JobsPage() {
                             aria-label={`Delete ${job.title}`}
                             disabled={deleteMutation.isPending}
                             onClick={() => setDeletingJob(job)}
-                            className="rounded p-2 text-[hsl(var(--muted-foreground))] hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="rounded-lg p-2 text-[hsl(var(--muted-foreground))] hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <Trash2 size={16} aria-hidden="true" />
                           </button>
@@ -454,7 +454,7 @@ export function JobsPage() {
         <form onSubmit={(event) => void handleSubmit(event)} className="space-y-5">
           {formError && (
             <p
-              className="border-l-4 border-rose-600 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+              className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
               role="alert"
             >
               {formError}
@@ -625,7 +625,7 @@ export function JobsPage() {
                   {analysisResult.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-md border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900"
+                      className="rounded-lg border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900"
                     >
                       {skill}
                     </li>

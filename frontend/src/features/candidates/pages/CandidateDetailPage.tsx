@@ -300,7 +300,7 @@ export function CandidateDetailPage() {
       <div className="mx-auto w-full max-w-5xl space-y-4">
         <Link
           to="/candidates"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[hsl(var(--primary))] hover:underline"
         >
           <ArrowLeft size={15} aria-hidden="true" />
           Back to Candidate Directory
@@ -354,7 +354,7 @@ export function CandidateDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/candidates"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[hsl(var(--primary))] hover:underline"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to Candidate Directory
@@ -368,7 +368,7 @@ export function CandidateDetailPage() {
         <CardHeader className="border-b border-[hsl(var(--border))] pb-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
                 Candidate profile
               </p>
               <CardTitle className="mt-1 text-3xl">{candidate.full_name}</CardTitle>
@@ -386,7 +386,7 @@ export function CandidateDetailPage() {
                     href={candidate.linkedin_url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1 font-medium text-emerald-700 hover:underline"
+                    className="inline-flex items-center gap-1 font-medium text-[hsl(var(--primary))] hover:underline"
                   >
                     LinkedIn profile
                     <ExternalLink size={13} aria-hidden="true" />
@@ -395,7 +395,7 @@ export function CandidateDetailPage() {
               </CardDescription>
             </div>
             <div className="flex flex-wrap gap-3">
-              <div className="rounded-md border border-[hsl(var(--border))] px-3 py-2 text-sm">
+              <div className="rounded-lg border border-[hsl(var(--border))] px-3 py-2 text-sm">
                 <p className="flex items-center gap-1.5 text-xs text-[hsl(var(--muted-foreground))]">
                   <Briefcase size={13} aria-hidden="true" />
                   Experience
@@ -406,7 +406,7 @@ export function CandidateDetailPage() {
                     : "Not specified"}
                 </p>
               </div>
-              <div className="rounded-md border border-[hsl(var(--border))] px-3 py-2 text-sm">
+              <div className="rounded-lg border border-[hsl(var(--border))] px-3 py-2 text-sm">
                 <p className="flex items-center gap-1.5 text-xs text-[hsl(var(--muted-foreground))]">
                   <GraduationCap size={13} aria-hidden="true" />
                   Education
@@ -442,7 +442,7 @@ export function CandidateDetailPage() {
               Uploaded Resumes
             </h2>
             {candidate.resumes.length > 0 ? (
-              <ul className="mt-3 divide-y divide-[hsl(var(--border))] rounded-md border border-[hsl(var(--border))]">
+              <ul className="mt-3 divide-y divide-[hsl(var(--border))] rounded-lg border border-[hsl(var(--border))]">
                 {candidate.resumes.map((resume: CandidateResumeSummary) => (
                   <li
                     key={resume.id}
@@ -484,7 +484,7 @@ export function CandidateDetailPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-xl">
-            <Award size={19} className="text-emerald-700" aria-hidden="true" />
+            <Award size={19} className="text-[hsl(var(--primary))]" aria-hidden="true" />
             Recorded Job Scores
           </CardTitle>
           <CardDescription>
@@ -497,7 +497,7 @@ export function CandidateDetailPage() {
               No job scores recorded for this candidate yet.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-md border border-[hsl(var(--border))]">
+            <div className="overflow-x-auto rounded-lg border border-[hsl(var(--border))]">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead className="border-b border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-xs uppercase text-[hsl(var(--muted-foreground))]">
                   <tr>
@@ -526,8 +526,8 @@ export function CandidateDetailPage() {
                         key={score.id}
                         className={
                           isSelected
-                            ? "bg-emerald-50/50"
-                            : "hover:bg-[hsl(var(--muted))]/40"
+                            ? "bg-[hsl(var(--accent))]"
+                            : "transition-colors hover:bg-[hsl(var(--muted))]/40"
                         }
                       >
                         <td className="px-4 py-3 font-medium">
@@ -663,7 +663,7 @@ export function CandidateDetailPage() {
                     {getErrorMessage(breakdownQuery.error)}
                   </p>
                 ) : resolvedBreakdown ? (
-                  <div className="space-y-4 rounded-md border border-[hsl(var(--border))] p-4">
+                  <div className="space-y-4 rounded-lg border border-[hsl(var(--border))] p-4">
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {[
                         {
@@ -721,7 +721,7 @@ export function CandidateDetailPage() {
                       resolvedBreakdown.missing_skills.length > 0) && (
                       <div className="grid gap-4 border-t border-[hsl(var(--border))] pt-4 sm:grid-cols-2">
                         <div>
-                          <p className="text-xs font-semibold uppercase text-emerald-800">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary))]">
                             Matched Skills
                           </p>
                           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -767,7 +767,7 @@ export function CandidateDetailPage() {
               </div>
 
               <div className="grid gap-6 lg:grid-cols-2">
-                <section className="space-y-3 rounded-md border border-[hsl(var(--border))] p-4">
+                <section className="space-y-3 rounded-lg border border-[hsl(var(--border))] p-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-base font-semibold">AI Candidate Summary</h3>
                     {aiSummaryQuery.data && (
@@ -800,7 +800,7 @@ export function CandidateDetailPage() {
                       <p className="text-sm leading-6">{aiSummaryQuery.data.summary_text}</p>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                          <h4 className="text-xs font-semibold uppercase text-emerald-800">
+                          <h4 className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary))]">
                             Strengths
                           </h4>
                           {aiSummaryQuery.data.strengths.length > 0 ? (
@@ -836,7 +836,7 @@ export function CandidateDetailPage() {
                   ) : null}
                 </section>
 
-                <section className="space-y-3 rounded-md border border-[hsl(var(--border))] p-4">
+                <section className="space-y-3 rounded-lg border border-[hsl(var(--border))] p-4">
                   <h3 className="text-base font-semibold">Skill Gap Analysis</h3>
                   {skillGapQuery.isPending ? (
                     <div className="flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))]" role="status">
@@ -865,7 +865,7 @@ export function CandidateDetailPage() {
                       />
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                          <h4 className="text-xs font-semibold uppercase text-emerald-800">
+                          <h4 className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary))]">
                             Matching Skills
                           </h4>
                           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -906,7 +906,7 @@ export function CandidateDetailPage() {
                 </section>
               </div>
 
-              <section className="space-y-3 rounded-md border border-[hsl(var(--border))] p-4">
+              <section className="space-y-3 rounded-lg border border-[hsl(var(--border))] p-4">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-semibold">Interview Questions</h3>
                   {interviewQuery.data?.is_fallback && (
@@ -935,7 +935,7 @@ export function CandidateDetailPage() {
                       (question: InterviewQuestion, index: number) => (
                         <li
                           key={`${index}-${question.expected_skill}`}
-                          className="rounded-md border border-[hsl(var(--border))] p-3"
+                          className="rounded-lg border border-[hsl(var(--border))] p-3"
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <p className="text-sm font-medium leading-6">{question.question}</p>

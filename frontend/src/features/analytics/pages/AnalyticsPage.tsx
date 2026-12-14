@@ -126,10 +126,10 @@ export function AnalyticsPage() {
     <section className="mx-auto w-full max-w-7xl space-y-6 animate-in fade-in-50">
       <header className="flex flex-col gap-3 border-b border-[hsl(var(--border))] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Talent intelligence
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Analytics</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Analytics</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Track recruitment funnel conversion, match recommendations, and top skills demand.
           </p>
@@ -193,7 +193,7 @@ export function AnalyticsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Filter size={18} className="text-emerald-700" aria-hidden="true" />
+              <Filter size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <CardTitle className="text-lg">Recruitment Funnel</CardTitle>
             </div>
             <CardDescription>
@@ -215,7 +215,7 @@ export function AnalyticsPage() {
                 className="min-h-60"
                 title="No funnel activity yet"
                 description="Upload and parse resumes or rank candidates to populate the funnel."
-                icon={<Filter className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+                icon={<Filter className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
               />
             ) : (
               <div className="h-72 w-full">
@@ -243,7 +243,7 @@ export function AnalyticsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <BarChart3 size={18} className="text-emerald-700" aria-hidden="true" />
+              <BarChart3 size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <CardTitle className="text-lg">Recommendation Distribution</CardTitle>
             </div>
             <CardDescription>
@@ -265,7 +265,7 @@ export function AnalyticsPage() {
                 className="min-h-60"
                 title="No recommendations yet"
                 description="Generate candidate rankings to see recommendation breakdowns."
-                icon={<BarChart3 className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+                icon={<BarChart3 className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
               />
             ) : (
               <div className="h-72 w-full">
@@ -295,7 +295,7 @@ export function AnalyticsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Wrench size={18} className="text-emerald-700" aria-hidden="true" />
+              <Wrench size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <CardTitle className="text-lg">Top Candidate Skills</CardTitle>
             </div>
             <CardDescription>
@@ -317,7 +317,7 @@ export function AnalyticsPage() {
                 className="min-h-60"
                 title="No candidate skills found"
                 description="Parsed candidate skills will appear here once resumes are processed."
-                icon={<Wrench className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+                icon={<Wrench className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
               />
             ) : (
               <div className="h-72 w-full">
@@ -352,7 +352,7 @@ export function AnalyticsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <BriefcaseBusiness size={18} className="text-emerald-700" aria-hidden="true" />
+              <BriefcaseBusiness size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <CardTitle className="text-lg">Top Job Required Skills</CardTitle>
             </div>
             <CardDescription>
@@ -374,7 +374,7 @@ export function AnalyticsPage() {
                 className="min-h-60"
                 title="No job skills found"
                 description="Analyze job descriptions to populate top required skills."
-                icon={<BriefcaseBusiness className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+                icon={<BriefcaseBusiness className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
               />
             ) : (
               <div className="h-72 w-full">

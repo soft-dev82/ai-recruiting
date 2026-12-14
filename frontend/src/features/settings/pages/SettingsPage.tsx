@@ -143,10 +143,10 @@ export function SettingsPage() {
   return (
     <section className="mx-auto w-full max-w-4xl space-y-6 animate-in fade-in-50">
       <header className="border-b border-[hsl(var(--border))] pb-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
           Account preferences
         </p>
-        <h1 className="mt-1 text-3xl font-semibold">Settings</h1>
+        <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Settings</h1>
         <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
           Manage your profile information and view your workspace role.
         </p>
@@ -156,7 +156,7 @@ export function SettingsPage() {
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <UserCheck size={18} className="text-emerald-700" aria-hidden="true" />
+              <UserCheck size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
               <CardTitle className="text-lg">Current Profile</CardTitle>
             </div>
             {displayedUser?.role && (

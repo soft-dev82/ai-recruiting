@@ -160,10 +160,10 @@ export function CreateJobPage() {
           Back to jobs
         </Link>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Hiring workspace
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Create job</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Create job</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Define the role requirements and optionally extract key skills from the job description.
           </p>
@@ -181,7 +181,7 @@ export function CreateJobPage() {
           <CardContent>
             <Link
               to="/jobs"
-              className="inline-flex h-10 items-center rounded-md bg-[hsl(var(--primary))] px-4 text-sm font-medium text-[hsl(var(--primary-foreground))] hover:opacity-90"
+              className="inline-flex h-10 items-center rounded-lg bg-[hsl(var(--primary))] px-4 text-sm font-medium text-[hsl(var(--primary-foreground))] shadow-sm shadow-[hsl(var(--primary)/0.25)] transition-all hover:bg-[hsl(var(--primary)/0.9)] hover:shadow-md"
             >
               Return to jobs
             </Link>
@@ -220,7 +220,7 @@ export function CreateJobPage() {
                     {analysisResult.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-md border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900"
+                        className="rounded-lg border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900"
                       >
                         {skill}
                       </li>
@@ -256,7 +256,7 @@ export function CreateJobPage() {
             <form onSubmit={(event) => void handleSave(event)} className="space-y-5">
               {formError && (
                 <p
-                  className="border-l-4 border-rose-600 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+                  className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
                   role="alert"
                 >
                   {formError}
@@ -337,7 +337,7 @@ export function CreateJobPage() {
               <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[hsl(var(--border))] pt-4">
                 <Link
                   to="/jobs"
-                  className="inline-flex h-10 items-center rounded-md border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 text-sm font-medium hover:bg-[hsl(var(--accent))]"
+                  className="inline-flex h-10 items-center rounded-lg border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 text-sm font-medium hover:bg-[hsl(var(--accent))]"
                 >
                   Cancel
                 </Link>

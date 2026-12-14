@@ -79,10 +79,10 @@ export function AuditLogsPage() {
     <section className="mx-auto w-full max-w-7xl space-y-6 animate-in fade-in-50">
       <header className="flex flex-col gap-3 border-b border-[hsl(var(--border))] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             System administration
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Audit Logs</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Audit Logs</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Monitor subsystem health and inspect PII-free administrative audit trails.
           </p>
@@ -106,7 +106,7 @@ export function AuditLogsPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Activity size={18} className="text-emerald-700" aria-hidden="true" />
+            <Activity size={18} className="text-[hsl(var(--primary))]" aria-hidden="true" />
             <CardTitle className="text-lg">System Health</CardTitle>
           </div>
           <CardDescription>
@@ -131,7 +131,7 @@ export function AuditLogsPage() {
             />
           ) : (
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="flex items-center justify-between rounded-md border border-[hsl(var(--border))] p-4">
+              <div className="flex items-center justify-between rounded-lg border border-[hsl(var(--border))] p-4">
                 <div className="flex items-center gap-3">
                   <ShieldCheck size={18} className="text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
                   <div>
@@ -146,7 +146,7 @@ export function AuditLogsPage() {
                 </Badge>
               </div>
 
-              <div className="flex items-center justify-between rounded-md border border-[hsl(var(--border))] p-4">
+              <div className="flex items-center justify-between rounded-lg border border-[hsl(var(--border))] p-4">
                 <div className="flex items-center gap-3">
                   <Database size={18} className="text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
                   <div>
@@ -159,7 +159,7 @@ export function AuditLogsPage() {
                 </Badge>
               </div>
 
-              <div className="flex items-center justify-between rounded-md border border-[hsl(var(--border))] p-4">
+              <div className="flex items-center justify-between rounded-lg border border-[hsl(var(--border))] p-4">
                 <div className="flex items-center gap-3">
                   <Server size={18} className="text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
                   <div>
@@ -213,13 +213,13 @@ export function AuditLogsPage() {
               className="min-h-56"
               title="No audit logs recorded"
               description="Administrative actions will be listed here as they occur."
-              icon={<ShieldCheck className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+              icon={<ShieldCheck className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
             />
           ) : (
             <div className="space-y-4">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-                  <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-xs uppercase text-[hsl(var(--muted-foreground))]">
+                  <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.6)] text-[11px] uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                     <tr>
                       <th scope="col" className="px-4 py-3 font-semibold">
                         Timestamp
@@ -240,7 +240,7 @@ export function AuditLogsPage() {
                   </thead>
                   <tbody className="divide-y divide-[hsl(var(--border))]">
                     {auditLogsQuery.data.items.map((item) => (
-                      <tr key={item.id} className="hover:bg-[hsl(var(--muted))]/50">
+                      <tr key={item.id} className="transition-colors hover:bg-[hsl(var(--muted))]/50">
                         <td className="px-4 py-3.5 text-[hsl(var(--muted-foreground))]">
                           {formatTimestamp(item.timestamp)}
                         </td>

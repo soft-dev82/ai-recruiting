@@ -262,10 +262,10 @@ export function RankingsPage() {
     <section className="mx-auto w-full max-w-7xl space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Explainable candidate review
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Candidate Rankings</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Candidate Rankings</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Rank applicants for a job opening and inspect component-level XAI score breakdowns.
           </p>
@@ -343,7 +343,7 @@ export function RankingsPage() {
               ? "Create a job opening before generating candidate rankings."
               : "Choose a job opening above to display ranked candidates and XAI score breakdowns."
           }
-          icon={<Trophy className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+          icon={<Trophy className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
         />
       ) : rankingQuery.isPending ? (
         <div
@@ -368,7 +368,7 @@ export function RankingsPage() {
               ? "Click Generate ranking to score candidates for this job."
               : "No candidates have been ranked for this job yet."
           }
-          icon={<Users className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+          icon={<Users className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
         />
       ) : (
         <div className="overflow-hidden border-y border-[hsl(var(--border))]">
@@ -382,7 +382,7 @@ export function RankingsPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] border-collapse text-left text-sm">
-              <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-xs uppercase text-[hsl(var(--muted-foreground))]">
+              <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.6)] text-[11px] uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 <tr>
                   <th scope="col" className="w-20 px-4 py-3 font-semibold">
                     Rank
@@ -409,14 +409,14 @@ export function RankingsPage() {
 
                   return (
                     <Fragment key={entry.candidate_id}>
-                      <tr className="hover:bg-[hsl(var(--muted))]/50">
+                      <tr className="transition-colors hover:bg-[hsl(var(--muted))]/50">
                         <td className="px-4 py-4 font-semibold tabular-nums">
                           {entry.rank !== null ? `#${entry.rank}` : "—"}
                         </td>
                         <td className="px-4 py-4 font-medium">
                           <Link
                             to={`/candidates/${entry.candidate_id}`}
-                            className="text-[hsl(var(--foreground))] hover:text-emerald-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             {candidateLabel}
                           </Link>
@@ -532,7 +532,7 @@ export function RankingsPage() {
 
                                 <div className="grid gap-4 border-t border-[hsl(var(--border))] pt-4 sm:grid-cols-2">
                                   <div>
-                                    <h4 className="text-xs font-semibold uppercase text-emerald-800">
+                                    <h4 className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary))]">
                                       Matched Skills
                                     </h4>
                                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -572,13 +572,13 @@ export function RankingsPage() {
                                 <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[hsl(var(--border))] pt-3">
                                   <Link
                                     to={`/candidates/${entry.candidate_id}`}
-                                    className="text-xs font-semibold text-emerald-700 hover:underline"
+                                    className="text-xs font-semibold text-[hsl(var(--primary))] hover:underline"
                                   >
                                     Open candidate profile
                                   </Link>
                                   <Link
                                     to={`/ai-insights?jobId=${encodeURIComponent(selectedJobId)}&candidateId=${encodeURIComponent(entry.candidate_id)}`}
-                                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-[hsl(var(--primary))] hover:underline"
                                   >
                                     <Sparkles size={13} aria-hidden="true" />
                                     Open AI Insights

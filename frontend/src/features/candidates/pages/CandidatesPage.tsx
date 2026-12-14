@@ -179,10 +179,10 @@ export function CandidatesPage() {
     <section className="mx-auto w-full max-w-7xl space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--primary))]">
             Talent pool
           </p>
-          <h1 className="mt-1 text-3xl font-semibold">Candidate Directory</h1>
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight">Candidate Directory</h1>
           <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
             Search, filter, and open candidate profiles, resumes, and evaluation history.
           </p>
@@ -289,7 +289,7 @@ export function CandidatesPage() {
               ? "Try broadening your search query, skill filter, or minimum experience."
               : "Add a candidate profile or upload resumes to populate the directory."
           }
-          icon={<Users className="h-6 w-6 text-emerald-700" aria-hidden="true" />}
+          icon={<Users className="h-6 w-6 text-[hsl(var(--primary))]" aria-hidden="true" />}
         >
           {hasActiveFilters ? (
             <Button type="button" variant="outline" onClick={clearFilters}>
@@ -320,7 +320,7 @@ export function CandidatesPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[740px] border-collapse text-left text-sm">
-              <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-xs uppercase text-[hsl(var(--muted-foreground))]">
+              <thead className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.6)] text-[11px] uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">
                     Candidate
@@ -347,13 +347,13 @@ export function CandidatesPage() {
                   <tr
                     key={candidate.id}
                     onClick={() => navigate(`/candidates/${candidate.id}`)}
-                    className="cursor-pointer transition-colors hover:bg-[hsl(var(--muted))]/50"
+                    className="cursor-pointer transition-colors transition-colors hover:bg-[hsl(var(--muted))]/50"
                   >
                     <td className="px-4 py-4">
                       <Link
                         to={`/candidates/${candidate.id}`}
                         onClick={(event) => event.stopPropagation()}
-                        className="font-semibold text-[hsl(var(--foreground))] hover:text-emerald-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="font-semibold text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {candidate.full_name}
                       </Link>
@@ -364,7 +364,7 @@ export function CandidatesPage() {
                             target="_blank"
                             rel="noreferrer noopener"
                             onClick={(event) => event.stopPropagation()}
-                            className="inline-flex items-center gap-1 text-xs text-emerald-700 hover:underline"
+                            className="inline-flex items-center gap-1 text-xs text-[hsl(var(--primary))] hover:underline"
                           >
                             LinkedIn <ExternalLink size={11} aria-hidden="true" />
                           </a>
@@ -412,7 +412,7 @@ export function CandidatesPage() {
                       <Link
                         to={`/candidates/${candidate.id}`}
                         onClick={(event) => event.stopPropagation()}
-                        className="inline-flex items-center rounded-md border border-[hsl(var(--input))] px-3 py-1.5 text-xs font-medium hover:bg-[hsl(var(--secondary))]"
+                        className="inline-flex items-center rounded-lg border border-[hsl(var(--input))] px-3 py-1.5 text-xs font-medium hover:bg-[hsl(var(--secondary))]"
                       >
                         View details
                       </Link>
@@ -434,7 +434,7 @@ export function CandidatesPage() {
         <form onSubmit={(event) => void handleCreateCandidate(event)} className="space-y-4">
           {formError && (
             <p
-              className="border-l-4 border-rose-600 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+              className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
               role="alert"
             >
               {formError}
