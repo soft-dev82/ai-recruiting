@@ -42,8 +42,13 @@ export const Modal: React.FC<ModalProps> = ({
       }
     };
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) {
@@ -59,25 +64,25 @@ export const Modal: React.FC<ModalProps> = ({
       aria-describedby={description ? descriptionId : undefined}
     >
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm animate-in fade-in"
         onClick={onClose}
         aria-hidden="true"
       />
 
       <div
         className={cn(
-          "relative z-10 w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--card-foreground))] shadow-lg",
+          "relative z-10 w-full overflow-hidden rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--card-foreground))] shadow-lg animate-in fade-in zoom-in-95 slide-in-from-bottom-2",
           sizeClasses[size],
           className
         )}
       >
         {(title || description) && (
-          <div className="flex items-start justify-between border-b border-[hsl(var(--border))] px-6 py-4">
+          <div className="flex items-start justify-between border-b border-[hsl(var(--border))] px-6 py-5">
             <div className="space-y-1 pr-4">
               {title && (
                 <h2
                   id={titleId}
-                  className="text-lg font-semibold leading-none tracking-tight"
+                  className="text-lg font-semibold leading-tight tracking-tight"
                 >
                   {title}
                 </h2>
@@ -94,7 +99,7 @@ export const Modal: React.FC<ModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md p-1 text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
+              className="rounded-lg p-1.5 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
               aria-label="Close modal"
             >
               <X className="h-4 w-4" />
@@ -106,17 +111,17 @@ export const Modal: React.FC<ModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 rounded-md p-1 text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
+            className="absolute right-4 top-4 rounded-lg p-1.5 text-[hsl(var(--muted-foreground))] transition-colors hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
           </button>
         )}
 
-        <div className="max-h-[75vh] overflow-y-auto px-6 py-4">{children}</div>
+        <div className="max-h-[75vh] overflow-y-auto px-6 py-5">{children}</div>
 
         {footer && (
-          <div className="flex items-center justify-end gap-2 border-t border-[hsl(var(--border))] px-6 py-4">
+          <div className="flex items-center justify-end gap-2 border-t border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.5)] px-6 py-4">
             {footer}
           </div>
         )}

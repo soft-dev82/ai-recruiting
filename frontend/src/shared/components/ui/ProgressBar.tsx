@@ -12,9 +12,9 @@ export interface ProgressBarProps {
 }
 
 const variantClasses: Record<NonNullable<ProgressBarProps["variant"]>, string> = {
-  default: "bg-[hsl(var(--primary))]",
-  success: "bg-emerald-600",
-  warning: "bg-amber-500",
+  default: "bg-brand-gradient",
+  success: "bg-gradient-to-r from-emerald-500 to-emerald-600",
+  warning: "bg-gradient-to-r from-amber-400 to-amber-500",
   destructive: "bg-[hsl(var(--destructive))]",
 };
 
@@ -66,7 +66,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       >
         <div
           className={cn(
-            "h-full rounded-full transition-all duration-300 ease-out",
+            "h-full rounded-full transition-[width] duration-500 ease-out",
             variantClasses[variant]
           )}
           style={{ width: `${percentage}%` }}

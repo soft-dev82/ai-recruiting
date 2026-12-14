@@ -14,21 +14,18 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 const variantClasses: Record<NonNullable<BadgeProps["variant"]>, string> = {
   default:
-    "border-transparent bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]",
+    "bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--accent-foreground))] ring-[hsl(var(--primary)/0.2)]",
   secondary:
-    "border-transparent bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]",
-  success:
-    "border-emerald-200 bg-emerald-50 text-emerald-700",
-  warning:
-    "border-amber-200 bg-amber-50 text-amber-700",
-  destructive:
-    "border-transparent bg-[hsl(var(--destructive))] text-[hsl(var(--destructive-foreground))]",
+    "bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] ring-[hsl(var(--border))]",
+  success: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+  warning: "bg-amber-50 text-amber-800 ring-amber-600/25",
+  destructive: "bg-rose-50 text-rose-700 ring-rose-600/20",
   outline:
-    "border-[hsl(var(--border))] bg-transparent text-[hsl(var(--foreground))]",
+    "bg-transparent text-[hsl(var(--foreground))] ring-[hsl(var(--border))]",
 };
 
 const sizeClasses: Record<NonNullable<BadgeProps["size"]>, string> = {
-  sm: "px-2 py-0.5 text-xs",
+  sm: "px-2 py-0.5 text-[11px]",
   md: "px-2.5 py-0.5 text-xs",
 };
 
@@ -37,7 +34,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     <span
       ref={ref}
       className={cn(
-        "inline-flex items-center rounded-full border font-medium transition-colors",
+        "inline-flex items-center gap-1 rounded-full font-medium ring-1 ring-inset transition-colors [&_svg]:h-3 [&_svg]:w-3",
         variantClasses[variant],
         sizeClasses[size],
         className
